@@ -1,0 +1,86 @@
+.wrap{
+  background:#f1f5f9;
+  padding: 1.8rem 0 2.2rem;
+}
+
+/* Heading style */
+.title{
+  margin: 0 0 .6rem;
+  color:#112a4e;                      /* deep blue heading */
+  font-weight: 700;
+  font-size: 1.6rem;
+}
+
+.lead{
+  color:#475569;                      /* muted text */
+  line-height: 1.75;
+  margin: 0 0 1.4rem;
+}
+
+/* 3 columns */
+.grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  align-items:start;
+}
+
+/* Card */
+.card{
+  text-align:center;
+  background: transparent;
+  padding: .4rem .6rem 1.1rem;
+}
+
+.icon{
+  width: 180px; height: 180px;
+  object-fit: contain;
+  margin: .3rem auto .4rem;
+  display:block;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.08));
+}
+
+.cardTitle{
+  color:#0f2340;
+  font-size: 1.2rem;
+  margin: .2rem 0 .5rem;
+  font-weight: 700;
+}
+
+.text{
+  color:#4b5563;
+  line-height: 1.75;
+  margin: 0 0 1rem;
+  text-align: left;
+}
+
+/* Buttons */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:.5rem;
+  padding:.6rem 1.05rem;
+  border-radius:.5rem;
+  font-weight:700;
+  color:#fff;
+  box-shadow: 0 6px 16px rgba(0,0,0,.12);
+}
+
+.btnGreen{ background:#2fb36a; }
+.btnGreen:hover{ background:#27a15e; }
+
+.btnBlue{ background:#1b3b6a; }
+.btnBlue:hover{ background:#163257; }
+
+.btnRed{ background:#e11d2b; }
+.btnRed:hover{ background:#c51622; }
+
+.arrow{ font-weight: 800; }
+
+/* Responsive */
+@media (max-width: 1024px){
+  .grid{ grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px){
+  .grid{ grid-template-columns: 1fr; }
+  .text{ text-align: justify; }
+}

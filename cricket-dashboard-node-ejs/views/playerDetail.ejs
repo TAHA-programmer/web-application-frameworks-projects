@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+<%- include('header'); %>
+
+<main class="page-main">
+    <section class="section">
+        <div class="section-header">
+            <h2>Player Detail</h2>
+        </div>
+
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } else if (!player) { %>
+            <p class="muted">No player information available.</p>
+        <% } else { %>
+            <article class="player-card">
+                <h3 class="match-title"><%= player.name %></h3>
+                <p><strong>Country:</strong> <%= player.country || 'N/A' %></p>
+                <p><strong>Role:</strong> <%= player.role || 'N/A' %></p>
+
+                <% if (player.battingStyle) { %>
+                    <p><strong>Batting Style:</strong> <%= player.battingStyle %></p>
+                <% } %>
+                <% if (player.bowlingStyle) { %>
+                    <p><strong>Bowling Style:</strong> <%= player.bowlingStyle %></p>
+                <% } %>
+            </article>
+        <% } %>
+    </section>
+</main>
+</body>
+</html>

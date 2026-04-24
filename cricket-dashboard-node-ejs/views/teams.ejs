@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+<%- include('header'); %>
+
+<main class="page-main">
+    <section class="section">
+        <div class="section-header">
+            <h2>ICC Men’s T20 World Cup 2024 Final – Teams</h2>
+            <p class="section-subtitle">
+                Squads for India and South Africa in the Barbados final. Click a player for details.
+            </p>
+        </div>
+
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } else if (!squads.length) { %>
+            <p class="muted">No squad data available.</p>
+        <% } else { %>
+            <div class="cards-grid">
+                <% squads.forEach(function(team) { %>
+                    <article class="match-card">
+                        <h3 class="match-title"><%= team.name %></h3>
+                        <div class="players-list">
+                            <% (team.players || []).forEach(function(p) { %>
+                                <a class="player-pill" href="/players/<%= p.id %>">
+                                    <%= p.name %>
+                                </a>
+                            <% }) %>
+                        </div>
+                    </article>
+                <% }) %>
+            </div>
+        <% } %>
+    </section>
+</main>
+</body>
+</html>

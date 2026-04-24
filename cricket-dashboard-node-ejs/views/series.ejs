@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+<%- include('header'); %>
+
+<main class="page-main">
+    <section class="section">
+        <div class="section-header">
+            <h2>Recently Planned Series</h2>
+            <p class="section-subtitle">
+                Series information from CricAPI (upcoming and recent).
+            </p>
+        </div>
+
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } else if (!seriesList.length) { %>
+            <p class="muted">No series found.</p>
+        <% } else { %>
+            <div class="cards-grid">
+                <% seriesList.forEach(function(s) { %>
+                    <article class="match-card">
+                        <h3 class="match-title"><%= s.name %></h3>
+                        <div class="match-meta">
+                            <p><strong>Dates:</strong> <%= s.startDate %> – <%= s.endDate %></p>
+                            <p><strong>Matches:</strong> T20: <%= s.t20 %> | ODI: <%= s.odi %> | Test: <%= s.test %></p>
+                        </div>
+                    </article>
+                <% }) %>
+            </div>
+        <% } %>
+    </section>
+</main>
+</body>
+</html>

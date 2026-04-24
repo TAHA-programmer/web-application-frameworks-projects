@@ -1,0 +1,80 @@
+<%- include('../partials/_head') %>
+<%- include('../partials/_nav') %>
+
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0"><%= r.fullName %></h3>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-primary btn-sm" href="/resumes/<%= r._id %>/edit">Edit</a>
+      <form action="/resumes/<%= r._id %>?_method=DELETE" method="post" class="d-inline"
+            onsubmit="return confirm('Delete this resume?');">
+        <button class="btn btn-outline-danger btn-sm">Delete</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card">
+        <% if (r.image) { %>
+          <img src="<%= r.image %>" class="card-img-top" alt="profile image">
+        <% } %>
+        <div class="card-body">
+          <p class="mb-1"><strong>Email:</strong> <%= r.email || '-' %></p>
+          <p class="mb-3"><strong>Phone:</strong> <%= r.phone || '-' %></p>
+          <% if (r.summary) { %>
+            <p><strong>Summary</strong><br><%= r.summary %></p>
+          <% } %>
+          <% if (r.researchStatement) { %>
+            <p><strong>Research Statement</strong><br><%= r.researchStatement %></p>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-body">
+          <h6>Documents</h6>
+          <% if ((r.documents||[]).length) { %>
+            <ul class="mb-0">
+              <% r.documents.forEach(d => { %>
+                <li><a href="<%= d %>" target="_blank"><%= d.split('/').pop() %></a></li>
+              <% }) %>
+            </ul>
+          <% } else { %>
+            <div class="text-muted">No documents</div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <div class="row g-3">
+        <% function listBlock(title, arr){ %>
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-body">
+                <h6 class="card-title"><%= title %></h6>
+                <% if (arr && arr.length) { %>
+                  <ul class="mb-0">
+                    <% arr.forEach(i => { %><li><%= i %></li><% }) %>
+                  </ul>
+                <% } else { %>
+                  <div class="text-muted">-</div>
+                <% } %>
+              </div>
+            </div>
+          </div>
+        <% } %>
+
+        <%- listBlock('Qualifications', r.qualifications) %>
+        <%- listBlock('Certifications', r.certifications) %>
+        <%- listBlock('Experience', r.experience) %>
+        <%- listBlock('Skills', r.skills) %>
+        <%- listBlock('Languages', r.languages) %>
+        <%- listBlock('Hobbies', r.hobbies) %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/_foot') %>

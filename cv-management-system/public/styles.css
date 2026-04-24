@@ -1,0 +1,76 @@
+/* public/styles.css */
+
+/* Light, high-contrast palette */
+:root{
+    --bg: #f7fafc;
+    --surface: #ffffff;
+    --primary: #0d6efd;   /* bootstrap primary */
+    --border: #d9dee5;
+    --muted: #6c757d;
+    --accent: #20c997;    /* teal */
+    --danger: #dc3545;
+}
+
+/* Page background */
+body { background: var(--bg); }
+
+/* Card & table borders everywhere */
+.card,
+.table,
+.form-control,
+.navbar,
+.alert,
+.btn,
+img.img-thumbnail,
+.list-group,
+.list-group-item,
+input.form-control,
+textarea.form-control,
+.form-select {
+    border: 2px solid var(--border) !important;
+    border-radius: 0.8rem !important;
+}
+
+/* Stronger borders for table grid */
+.table > :not(caption) > * > * {
+    border-color: var(--border) !important;
+}
+
+/* Section wrappers */
+.section {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 1rem;
+    padding: 1rem;
+}
+
+/* Headings */
+h3, h5, h6 { color: #1f2937; }
+
+/* Buttons: keep defaults but add slightly thicker borders */
+.btn { border-width: 2px !important; }
+
+/* Invalid form feedback */
+.is-invalid { border-color: var(--danger) !important; }
+.invalid-feedback { display:block; }
+
+/* Small chips for list previews */
+.chips { display:flex; flex-wrap:wrap; gap:.25rem; }
+.chips .chip {
+    border:2px solid var(--border);
+    background:#fff;
+    padding:.125rem .5rem;
+    border-radius:999px;
+    font-size:.8rem;
+    color:#334155;
+}
+
+/* Tables rounded corners fix */
+.table-rounded {
+    border-radius: 1rem;
+    overflow: hidden;
+    background: var(--surface);
+}
+
+/* Nav shadow */
+.navbar { box-shadow: 0 3px 8px rgba(0,0,0,.04); }

@@ -1,0 +1,74 @@
+<%- include('../partials/_head') %>
+<%- include('../partials/_nav') %>
+
+<div class="container">
+  <h3 class="mb-3">Add New CV</h3>
+
+  <form action="/resumes" method="post" enctype="multipart/form-data" class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">Full Name *</label>
+      <input name="fullName" class="form-control" required>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Email</label>
+      <input name="email" type="email" class="form-control">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Phone</label>
+      <input name="phone" class="form-control">
+    </div>
+
+    <div class="col-12">
+      <label class="form-label">Summary</label>
+      <textarea name="summary" rows="3" class="form-control"></textarea>
+    </div>
+
+    <div class="col-12">
+      <label class="form-label">Research Statement</label>
+      <textarea name="researchStatement" rows="3" class="form-control"></textarea>
+    </div>
+
+    <!-- CSV inputs -->
+    <div class="col-md-6">
+      <label class="form-label">Qualifications (comma-separated)</label>
+      <input name="qualifications" class="form-control" placeholder="BS CS, MS SE">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Certifications (comma-separated)</label>
+      <input name="certifications" class="form-control" placeholder="AWS SA, CCNA">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Experience (comma-separated)</label>
+      <input name="experience" class="form-control" placeholder="Company A - Role, Company B - Role">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Skills (comma-separated)</label>
+      <input name="skills" class="form-control" placeholder="Node.js, Express, MongoDB">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Languages (comma-separated)</label>
+      <input name="languages" class="form-control" placeholder="English, Urdu">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Hobbies (comma-separated)</label>
+      <input name="hobbies" class="form-control" placeholder="Cricket, Reading">
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Profile Image</label>
+      <input class="form-control" type="file" name="image" accept="image/*">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Documents (education/experience)</label>
+      <input class="form-control" type="file" name="documents" multiple
+              accept=".pdf,.doc,.docx,image/*">
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+      <button class="btn btn-primary">Save</button>
+      <a href="/" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/_foot') %>

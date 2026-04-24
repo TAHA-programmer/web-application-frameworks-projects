@@ -1,0 +1,47 @@
+:root{
+  --qau-navy:#0f2340;           /* deep header/footer */
+  --qau-navy-2:#112a4e;         /* section headings */
+  --qau-green:#2fb36a;          /* buttons/badges/links */
+  --qau-green-2:#27a15e;        /* hover/darker accent */
+  --qau-blue:#1b3b6a;           /* text on light background */
+  --text:#213247;
+  --muted:#4b5563;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --border:#e5e7eb;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  color:var(--text);
+  background:var(--bg);
+  font-family:"Poppins",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,Segoe UI Emoji;
+}
+a{text-decoration:none;color:inherit}
+
+.container{width:min(1200px,94%);margin:0 auto}
+.btn{
+  display:inline-block;background:var(--card);
+  border:1px solid var(--border);border-radius:.6rem;
+  padding:.7rem 1rem;font-weight:600;
+}
+.btn--green{background:var(--qau-green);border-color:var(--qau-green);color:#fff}
+.btn--green:hover{background:var(--qau-green-2);border-color:var(--qau-green-2)}
+.shadow{box-shadow:0 10px 28px rgba(0,0,0,.08)}
+.round{border-radius:1rem}
+
+/* section title underline in green */
+.sectionTitle{
+  color:var(--qau-navy-2);
+  margin:0 0 .9rem;
+  position:relative;
+  font-size:1.6rem;
+  font-weight:700;
+}
+.sectionTitle::after{
+  content:"";
+  position:absolute;left:0;bottom:-.35rem;
+  width:68px;height:4px;border-radius:4px;background:var(--qau-green);
+}

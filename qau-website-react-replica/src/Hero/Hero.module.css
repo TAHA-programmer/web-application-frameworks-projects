@@ -1,0 +1,56 @@
+/* Hero.module.css */
+
+.wrap{
+  padding: 1.2rem 0 1.6rem;
+  background: linear-gradient(135deg, rgba(47,179,106,.10), rgba(15,35,64,.08));
+}
+
+.inner{
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 1.2rem;
+  align-items: stretch;
+}
+
+.text h1{
+  margin: .2rem 0 .5rem;
+  font-size: 2.15rem;
+  color: var(--qau-navy-2);
+}
+
+.text p{
+  margin: 0 0 .9rem;
+  color: var(--muted);
+}
+
+.cta{
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+
+/* Image box: center content, add subtle frame */
+.image{
+  display: flex;
+  align-items: center;       /* vertical center */
+  justify-content: center;   /* horizontal center */
+  background: #fff;          /* white card behind image */
+  border: 1px solid var(--border);
+  padding: .75rem;           /* breathing room so rounded corners are visible */
+  /* shadow + rounded are coming from JSX className={`${styles.image} shadow round`} */
+}
+
+/* Actual image: fill nicely, keep aspect, inherit rounding */
+.image img{
+  display: block;
+  width: 100%;
+  height: auto;              /* keep aspect ratio */
+  border-radius: .75rem;     /* matches the card feel */
+  object-fit: cover;
+}
+
+/* Responsive */
+@media (max-width: 900px){
+  .inner{ grid-template-columns: 1fr; }
+  .image{ order: -1; }
+}

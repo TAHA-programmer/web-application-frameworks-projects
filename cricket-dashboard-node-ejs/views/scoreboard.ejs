@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+<%- include('header'); %>
+
+<main class="page-main">
+    <section class="section">
+        <div class="section-header">
+            <h2>Scoreboard</h2>
+            <p class="section-subtitle">
+                Detailed score information of the selected match.
+            </p>
+        </div>
+
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } else if (!scorecard) { %>
+            <p class="muted">No scorecard data.</p>
+        <% } else { %>
+            <div class="scorecard-summary">
+                <h3><%= scorecard.name %></h3>
+                <p><strong>Status:</strong> <%= scorecard.status %></p>
+                <p><strong>Venue:</strong> <%= scorecard.venue %></p>
+                <p><strong>Date &amp; Time (GMT):</strong> <%= scorecard.dateTimeGMT %></p>
+            </div>
+
+            <% if (scorecard.score && scorecard.score.length) { %>
+                <div class="cards-grid">
+                    <% scorecard.score.forEach(function(inn) { %>
+                        <article class="match-card">
+                            <h4 class="match-title"><%= inn.inning %></h4>
+                            <p class="match-meta"><strong>Runs:</strong> <%= inn.r %></p>
+                            <p class="match-meta"><strong>Wickets:</strong> <%= inn.w %></p>
+                            <p class="match-meta"><strong>Overs:</strong> <%= inn.o %></p>
+                        </article>
+                    <% }) %>
+                </div>
+            <% } else { %>
+                <p class="muted">No innings information available.</p>
+            <% } %>
+        <% } %>
+    </section>
+</main>
+</body>
+</html>

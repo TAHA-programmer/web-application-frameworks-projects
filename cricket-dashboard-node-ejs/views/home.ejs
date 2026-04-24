@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+<%- include('header'); %>
+
+<main class="page-main">
+    <section class="section">
+        <div class="section-header">
+            <h2>Recent Events</h2>
+            <p class="section-subtitle">
+                Latest international and domestic matches (abstract view).
+            </p>
+        </div>
+
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } else if (!matches.length) { %>
+            <p class="muted">No matches found.</p>
+        <% } else { %>
+            <div class="cards-grid">
+                <% matches.forEach(function(m) { %>
+                    <article class="match-card">
+                        <div class="match-card-header">
+                            <h3 class="match-title"><%= m.name %></h3>
+                            <span class="badge"><%= m.matchType.toUpperCase() %></span>
+                        </div>
+                        <div class="match-meta">
+                            <p><strong>Status:</strong> <%= m.status %></p>
+                            <p><strong>Venue:</strong> <%= m.venue %></p>
+                            <p><strong>Time (GMT):</strong> <%= m.dateTimeGMT %></p>
+                        </div>
+                        <div class="match-actions">
+                            <a class="btn-outline" href="/scoreboard/<%= m.id %>">
+                                View Scoreboard
+                            </a>
+                        </div>
+                    </article>
+                <% }) %>
+            </div>
+        <% } %>
+    </section>
+</main>
+</body>
+</html>

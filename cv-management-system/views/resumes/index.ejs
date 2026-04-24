@@ -1,0 +1,42 @@
+<%- include('../partials/_head') %>
+<%- include('../partials/_nav') %>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">All Resumes</h3>
+    <a href="/resumes/addNew" class="btn btn-primary">Add New CV</a>
+    </div>
+
+    <% if (!resumes || !resumes.length) { %>
+    <div class="alert alert-info">No resumes yet.</div>
+    <% } else { %>
+    <div class="row g-3">
+        <% resumes.forEach(r => { %>
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+            <% if (r.image) { %>
+                <img src="<%= r.image %>" class="card-img-top" alt="photo of <%= r.fullName %>">
+            <% } %>
+            <div class="card-body">
+                <h5 class="card-title"><%= r.fullName %></h5>
+                <p class="card-text small mb-2"><%= (r.summary||'').slice(0,120) %><%= (r.summary||'').length>120 ? '…' : '' %></p>
+                <div class="d-flex gap-2">
+                <a class="btn btn-sm btn-outline-secondary" href="/resumes/<%= r._id %>">View</a>
+                <a class="btn btn-sm btn-outline-primary" href="/resumes/<%= r._id %>/edit">Edit</a>
+                <form action="/resumes/<%= r._id %>?_method=DELETE" method="post" class="d-inline"
+                        onsubmit="return confirm('Delete this resume?');">
+                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+                </div>
+            </div>
+            <div class="card-footer">
+                <small class="text-muted">Updated: <%= new Date(r.updatedAt).toLocaleString() %></small>
+            </div>
+            </div>
+        </div>
+        <% }) %>
+    </div>
+    <% } %>
+</div>
+
+<%- include('../partials/_foot') %>

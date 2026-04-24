@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+*/node_modules/
+**/node_modules/
+
+# Environment files
+.env
+*/.env
+**/.env
+
+# Build output
+dist/
+build/
+*/dist/
+*/build/
+
+# Vite cache
+.vite/
+.vite-temp/
+*/.vite/
+*/.vite-temp/
+**/.vite/
+**/.vite-temp/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary / archive files
+structure.txt
+*.zip
+*.rar
+
+# OS files
+.DS_Store
+Thumbs.db

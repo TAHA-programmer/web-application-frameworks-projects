@@ -1,0 +1,63 @@
+/* Background with subtle parallax feel */
+.wrap{
+  padding: 1.4rem 0;
+  background: url('/stats.jpg') center/cover no-repeat fixed;
+}
+
+/* Grid layout */
+.grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+/* Card base */
+.card{
+  background: rgba(17,42,78,.72);
+  border: 1.5px solid rgba(255,255,255,.7);
+  border-radius: .9rem;
+  padding: 1rem;
+  color: #fff;
+
+  /* hover animation setup */
+  transform: translateZ(0);
+  transition:
+    transform .18s ease,
+    box-shadow .18s ease,
+    border-color .18s ease,
+    background-color .18s ease;
+  will-change: transform, box-shadow;
+  cursor: default;
+}
+
+/* Label/value styling */
+.label{ font-weight: 700; }
+.val{ color: var(--qau-green); margin-top: .35rem; font-weight: 700; }
+
+/* Hover + focus: lift & shade */
+.card:hover,
+.card:focus-visible{
+  transform: scale(1.03);
+  box-shadow: 0 14px 32px rgba(0,0,0,.28);
+  border-color: rgba(255,255,255,.95);
+  background: rgba(17,42,78,.86);
+  outline: none;
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce){
+  .card{ transition: none; }
+  .card:hover,
+  .card:focus-visible{
+    transform: none;
+    box-shadow: 0 10px 24px rgba(0,0,0,.22);
+  }
+}
+
+/* Responsive columns */
+@media (max-width: 1000px){
+  .grid{ grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 700px){
+  .grid{ grid-template-columns: repeat(2, 1fr); }
+}

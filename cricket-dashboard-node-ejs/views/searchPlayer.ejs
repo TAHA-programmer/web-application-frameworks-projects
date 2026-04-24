@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+<%- include('header'); %>
+
+<main class="page-main">
+    <section class="section">
+        <div class="section-header">
+            <h2>Search Player</h2>
+            <p class="section-subtitle">
+                Search for any player by name. Input is validated on the server.
+            </p>
+        </div>
+
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+
+        <form class="search-form" action="/players/search" method="post">
+            <input type="text" name="name" placeholder="Enter player name" value="<%= query %>" />
+            <button type="submit">Search</button>
+        </form>
+
+        <% if (players.length) { %>
+            <div class="cards-grid">
+                <% players.forEach(function(p) { %>
+                    <article class="match-card">
+                        <h3 class="match-title"><%= p.name %></h3>
+                        <div class="match-meta">
+                            <p><strong>Country:</strong> <%= p.country || 'N/A' %></p>
+                        </div>
+                        <div class="match-actions">
+                            <a class="btn-outline" href="/players/<%= p.id %>">View Details</a>
+                        </div>
+                    </article>
+                <% }) %>
+            </div>
+        <% } %>
+    </section>
+</main>
+</body>
+</html>
